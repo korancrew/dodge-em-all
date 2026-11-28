@@ -191,13 +191,20 @@ func show_message(text, duration = 1.0):
 	$MessageTimer.start(duration)
 
 
-func show_game_over(new_record = false):
+# Akhir ronde, kalah maupun menang. `won` = true setelah wave terakhir selesai,
+# supaya pemain yang menang tidak melihat tulisan "Game Over".
+func show_game_over(new_record = false, won = false):
 	update_wave(0)
 	lives_box.hide()
 	playing = false
 	$PauseButton.hide()
 	$PausePanel.hide()
-	show_message("High Score\nBaru!" if new_record else "Game Over")
+	if new_record:
+		show_message("High Score\nBaru!")
+	elif won:
+		show_message("Skor Akhir\n%s" % $ScoreLabel.text)
+	else:
+		show_message("Game Over")
 	await $MessageTimer.timeout
 	show_title()
 

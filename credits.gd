@@ -17,11 +17,11 @@ const CARDS = [
 	},
 	{
 		"title": "Kelompok",
-		"body": "[Kelompok 1]"
+		"body": "Kelompok 1"
 	},
 	{
 		"title": "Anggota & Peran",
-		"body": "[Andri Wahidin (26316625027)]\n\n[Arshika Septia Ramadhani (25306622001)]\n\n[Jaka Ramdani (26316625052)]\n"
+		"body": "Andri Wahidin\n26316625027\nKuis hidup-lagi, tema luar angkasa\n\nArshika Septia Ramadhani\n25306622001\nPause, credits, audio wave\n\nJaka Ramdani\n26316625052\nMusuh, wave, nyawa, menembak"
 	},
 	{
 		"title": "Berdasarkan Demo",
@@ -37,7 +37,7 @@ const CARDS = [
 	},
 	{
 		"title": "Ikon & Antarmuka",
-		"body": "Kenney Game Icons & UI Pack (CC0)\n\n25x25 Hearts oleh Min (CC0)"
+		"body": "Kenney Game Icons & UI Pack (CC0)\n\nIkon hati pixel-art buatan sendiri"
 	},
 	{
 		"title": "Font",
@@ -49,7 +49,7 @@ const CARDS = [
 	},
 	{
 		"title": "Audio Wave",
-		"body": "Efek suara sintetis (CC0)\nPlaceholder buatan sendiri via generator"
+		"body": "Efek suara sintetis buatan sendiri\n(generator Python, CC0)"
 	},
 	{
 		"title": "Terima Kasih",

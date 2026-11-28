@@ -95,7 +95,7 @@ func _on_player_died():
 		# Jika jatah sudah terpakai di wave yang sama, hentikan timer dan game over
 		$MobTimer.stop()
 		$ScoreTimer.stop()
-		$HUD.show_message("Kesempatan wave ini\nsudah dipakai!")
+		$HUD.show_message("Kesempatan\nsudah dipakai!")
 		await get_tree().create_timer(1.2).timeout
 		game_over()
 
@@ -227,9 +227,13 @@ func _on_game_won():
 	if new_record:
 		SaveManager.save_high_score(score)
 	$HUD.update_high_score(SaveManager.highest_score)
-	$HUD.show_message("Kamu Menang!")
-	await get_tree().create_timer(3.0).timeout
-	$HUD.show_game_over(new_record)
+	$HUD.show_message("Kamu Menang!", 3.0)
+	# Timer ikut berhenti saat di-pause (process_always = false), supaya layar akhir
+	# tidak muncul di balik panel pause.
+	await get_tree().create_timer(3.0, false).timeout
+	if not $HUD.playing:
+		return  # pemain sudah keluar ke menu selama pesan menang tampil
+	$HUD.show_game_over(new_record, true)
 	$Music.stop()
 
 

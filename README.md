@@ -8,7 +8,8 @@ dengan 3 nyawa, sampai menyelesaikan wave 10. Dibangun dari demo resmi Godot
 - **Engine:** Godot 4.7 (semua anggota memakai versi yang sama)
 - **Platform:** Android (utama) dan desktop
 - **Scene utama:** `main.tscn`
-- **Batas pengumpulan:** sebelum 19 November 2026 (target 18 November)
+- **Pengumpulan UTS:** paling lambat Sabtu, 5 Desember 2026
+- **Kelompok 1:** Andri Wahidin (26316625027), Arshika Septia Ramadhani (25306622001), Jaka Ramdani (26316625052)
 
 ## Cara main
 
@@ -36,7 +37,7 @@ Di laptop, kontrol sentuh bisa dicoba dengan klik dan seret mouse.
 
 ## Status fitur
 
-*Terakhir diperbarui: 3 November 2026.*
+*Terakhir diperbarui: 28 November 2026. Semua fitur sudah ada di `master` (PR #1–#7).*
 
 | # | Fitur | Pemilik | Status | Catatan |
 | --- | --- | --- | --- | --- |
@@ -48,9 +49,9 @@ Di laptop, kontrol sentuh bisa dicoba dengan klik dan seret mouse.
 | 4 | Jenis musuh berbeda (min. 3 dari 5) | B | Selesai | Kelima jenis sudah ada: Walker, Swimmer, Chaser, Dasher, Splitter |
 | 5 | Wave dan sub-wave, 10 wave | B | Selesai | Termasuk komposisi musuh per sub-wave, batas musuh di layar, debug F2 |
 | 6 | Simpan progress di akhir wave | A + C | Selesai | Layar akhir wave (Lanjut / Simpan & Keluar / Keluar); layar judul menampilkan "Lanjutkan" + "Main Baru" (dengan konfirmasi) bila ada simpanan |
-| 7 | Menembak | A | Dikerjakan (`feature/shooting`) | Double tap ke arah tembakan, hanya saat karakter diam; sprite `*_hit` untuk Walker/Chaser/slime kecil, warna merah untuk Swimmer/Dasher; peluru di collision layer 2; SFX `shoot.wav` dan `enemy_hit.wav` dari `tools/generate_wave_sfx.py` |
-| 8 | Latar luar angkasa prosedural & tema visual | – | Selesai | |
-| 9 | Kuis hidup-lagi (1x per wave) & dialog modal | – | Selesai | |
+| 7 | Menembak | A | Selesai | Double tap ke arah tembakan, hanya saat karakter diam; sprite `*_hit` untuk Walker/Chaser/slime kecil, warna merah untuk Swimmer/Dasher; peluru di collision layer 2; SFX `shoot.wav` dan `enemy_hit.wav` dari `tools/generate_wave_sfx.py` |
+| 8 | Latar luar angkasa prosedural & tema visual | Andri | Selesai | Tema tenang (wave 1–3), dramatis (4–7), bahaya (8–10) |
+| 9 | Kuis hidup-lagi (1x per wave) & dialog modal | Andri | Selesai | 44 soal: Logika, Python, JavaScript, HTML |
 | 10 | Layar credit | C | Selesai | |
 | 11 | Audio tambahan per wave | C | Selesai | Pitch musik naik per wave + SFX awal wave, sub-wave, wave selesai, menang |
 
@@ -58,10 +59,12 @@ Perbarui kolom Status setiap fitur masuk ke branch `master`.
 
 ### Sisa pekerjaan
 
-- [ ] **HUD sub-wave** (C). Tampilkan "Wave n/10 · s/3" dan pesan "Sub-wave 2" / "Sub-wave 3".
-- [ ] **Balancing** (B). Mainkan sampai wave 10 di HP (gunakan F2 untuk melompati wave), lalu atur
-      `max_mobs_*`, `base_interval`, `speed_*`, dan bobot di `WAVES` di `wave_manager.gd`.
-- [ ] **APK release, video demo, presentasi** (lihat Jadwal dan Pengumpulan).
+- [x] Perbaikan akhir: setelah menang tidak lagi muncul "Game Over", pesan tengah layar membungkus kata
+      agar tidak terpotong, kartu Credits final.
+- [ ] **APK final** `v1.0` dari `master` terbaru (release, bukan debug), lalu tag `v1.0` dan GitHub Release.
+- [ ] **Video presentasi tim** dan pengumpulan (lihat Jadwal dan Pengumpulan).
+
+Pesan sub-wave di HUD ("Wave n/10 · s/3") tidak jadi dibuat; HUD menampilkan "Wave n/10".
 
 ## Aturan permainan
 
@@ -114,38 +117,43 @@ dihapus saat game over, menang, atau saat memilih Main Baru (dengan konfirmasi).
 | B | Musuh dan wave: jenis musuh, sub-wave, kesulitan | `mob.*`, `enemies/`, `wave_manager.gd` |
 | C | UI dan sistem: high score, pause, HUD, layar akhir wave dan judul | `hud.*`, `ui/` |
 
+Kontribusi akhir menurut riwayat commit: **Andri Wahidin** (sistem wave awal, kuis hidup-lagi,
+latar dan tema luar angkasa), **Arshika Septia Ramadhani** (pause, credits, audio per wave),
+**Jaka Ramdani** (setup dan kontrol, karakter dan musuh, balancing wave, nyawa, simpan progress,
+menembak, APK dan video demo).
+
 Satu scene `.tscn` hanya diedit oleh pemiliknya, supaya tidak terjadi konflik merge.
 
 ## Jadwal
 
+Jadwal fitur (Oktober–November) sudah selesai; semua fitur masuk `master` 14 November.
+Jadwal pengumpulan UTS:
+
 | Tanggal | Target |
 | --- | --- |
-| 23 Okt | Fondasi selesai: high score, pause, nyawa, jenis musuh |
-| 30 Okt | Semua fitur wajib (1–6) lengkap |
-| 2–7 Nov | Menembak (opsional, dihentikan kalau belum stabil 7 Nov) |
-| 2–13 Nov | Balancing, perbaikan bug, APK |
-| 9–16 Nov | Presentasi (C), video demo (B), repo + README + APK final (A) |
-| 17 Nov | Cek akhir paket pengumpulan |
-| 18 Nov | Kumpul (batas: sebelum 19 Nov) |
-
-Setiap Jumat (23 Okt, 30 Okt, 6 Nov, 13 Nov): gabungkan semua branch ke
-`master` dan mainkan bersama di HP.
+| 28–29 Nov | Perbaikan akhir, README, Credits |
+| 29–30 Nov | APK final `v1.0` dan GitHub Release; naskah video per segmen |
+| 1–2 Des | Rekam demo gameplay dan presentasi |
+| 2–3 Des | Edit dan ekspor video (MP4 1080p, 8–10 menit) |
+| 4 Des | Cek akhir semua link |
+| 5 Des | Kumpul (batas: Sabtu, 5 Desember 2026) |
 
 ## Pengumpulan
 
 | Item | Isi | Link |
 | --- | --- | --- |
-| Repository GitHub | Kode lengkap, README ini, tag rilis `v1.0` | *(isi link)* |
+| Repository GitHub | Kode lengkap, README ini, tag rilis `v1.0` | https://github.com/korancrew/dodge-em-all |
 | APK final | `dodge-em-all-v1.0.apk`, release, di GitHub Releases | *(isi link)* |
-| Video demo | 2–3 menit, semua fitur utama sampai layar menang | *(isi link)* |
-| Presentasi | 10–12 slide | *(isi link)* |
+| Video presentasi tim | 8–10 menit, ketiga anggota tampil; demo semua fitur sampai layar menang | *(isi link)* |
+| GDD / GDLC final | Game Design Document versi 1.0 (PDF) | *(isi link)* |
 
 ## Build APK Android
 
 1. Install OpenJDK 17 dan Android SDK (lewat Android Studio).
 2. Godot: **Editor → Editor Settings → Export → Android**, isi `Java SDK Path` dan `Android SDK Path`.
 3. **Editor → Manage Export Templates → Download and Install**.
-4. **Project → Export → Android**, simpan ke folder `export/` (tidak ikut di-commit).
+4. **Project → Export → Android**, matikan **Export With Debug** (supaya tombol debug F2 tidak aktif),
+   simpan ke folder `export/` atau `release/` (keduanya tidak ikut di-commit). Versi aplikasi: `1.0` (code 1).
 
 Untuk tes cepat: aktifkan USB debugging di HP, sambungkan kabel, lalu klik ikon
 Android di kanan atas editor.
@@ -155,7 +163,8 @@ Android di kanan atas editor.
 ```
 dodge-em-all/
 ├── main.tscn / main.gd      # aturan permainan, spawn, skor
-├── player.tscn / player.gd  # karakter pemain, kontrol keyboard dan sentuh, nyawa, masa kebal
+├── player.tscn / player.gd  # karakter pemain, kontrol keyboard dan sentuh, nyawa, masa kebal, menembak
+├── bullet.tscn / bullet.gd  # peluru pemain
 ├── life_pickup.*            # item hati (+1 nyawa)
 ├── mob.tscn / mob.gd        # musuh dasar
 ├── enemies/                 # walker, swimmer, chaser, dasher, splitter (+ splitter_small)
@@ -170,6 +179,7 @@ dodge-em-all/
 ├── wave_audio.gd            # pengatur audio adaptif wave (pitch naik, WAVE_MUSIC, sfx)
 ├── validate_quiz.py         # skrip cek kunci jawaban bank soal
 ├── tools/                   # skrip pembantu (generator sfx sintetis dan ikon nyawa)
+│   └── demo/                # perekam video demo otomatis (Movie Maker Godot) + konversi AVI → MP4
 ├── art/, fonts/             # aset visual dan audio (art/audio/)
 └── export/                  # hasil export (diabaikan Git)
 ```
@@ -189,7 +199,7 @@ dodge-em-all/
   demo disimpan di `README.original.md`.
 - Aset tambahan, semuanya berlisensi CC0:
   - Ikon pause, resume, keluar, simpan: [Kenney Game Icons](https://opengameart.org/content/game-icons)
-  - Tombol dan panel menu: [Kenney UI Pack](https://kenney.nl/assets/ui-pack)
+  - Ikon bintang jatah kuis: [Kenney UI Pack](https://kenney.nl/assets/ui-pack)
   - Pemain dan musuh: [Kenney Platformer Pack Redux](https://opengameart.org/content/platformer-pack-redux-360-assets)
     dan [Kenney Platformer Art: More Animations & Enemies](https://opengameart.org/content/platformer-art-more-animations-and-enemies)
   - Musik latar "House In a Forest Loop" oleh [HorrorPen](https://opengameart.org/content/loop-house-in-a-forest) (CC-BY 3.0)
